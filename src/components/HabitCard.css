@@ -1,0 +1,92 @@
+.habit-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  transition: opacity var(--transition-normal);
+}
+
+.habit-card.completed {
+  opacity: 0.6;
+}
+
+.habit-card-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.habit-card-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.habit-card-info {
+  min-width: 0;
+}
+
+.habit-card-top-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.habit-card-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.habit-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.habit-card-diff {
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+}
+
+.habit-card-streak {
+  font-size: 0.75rem;
+  color: var(--gold);
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+.streak-glow {
+  border-radius: 10px;
+}
+
+.habit-checkbox {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.habit-checkbox.checked {
+  background: var(--success);
+  border-color: var(--success);
+  animation: scaleBounce 300ms ease;
+}
+
+.check-icon {
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 700;
+}

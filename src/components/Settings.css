@@ -1,0 +1,46 @@
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.setting-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.lang-toggle {
+  display: flex;
+  gap: 4px;
+  background: var(--surface-elevated);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+}
+
+.lang-btn {
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.lang-btn.active {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.btn-sm-setting {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  min-height: unset;
+}

@@ -1,0 +1,31 @@
+:root {
+  /* Background */
+  --bg: #0A0A0A;
+  --surface: #1A1A1A;
+  --surface-elevated: #242424;
+
+  /* Gold */
+  --gold: #D4AF37;
+  --gold-light: #F0D060;
+  --gold-dark: #B8960C;
+
+  /* Text */
+  --white: #FFFFFF;
+  --text-secondary: #A0A0A0;
+
+  /* Status */
+  --success: #4CAF50;
+  --danger: #E53935;
+
+  /* Borders */
+  --border: #333333;
+
+  /* Spacing */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0%" stop-color="#B8960C"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#F0D060"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#F0D060" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0A0A0A"/>
+  <!-- Outer flame -->
+  <path d="M256 72 C200 160 160 240 160 312 C160 392 200 440 256 440 C312 440 352 392 352 312 C352 240 312 160 256 72Z" fill="url(#g)"/>
+  <!-- Inner flame cutout -->
+  <path d="M256 208 C232 256 208 296 208 340 C208 380 228 404 256 404 C284 404 304 380 304 340 C304 296 280 256 256 208Z" fill="#0A0A0A"/>
+  <!-- Small highlight spark -->
+  <ellipse cx="220" cy="280" rx="12" ry="20" fill="url(#g2)" transform="rotate(-15 220 280)"/>
+</svg>

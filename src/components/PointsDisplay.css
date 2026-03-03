@@ -1,0 +1,29 @@
+.points-display {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--surface);
+  border-radius: 20px;
+  border: 1px solid transparent;
+  --shine-size: 40px;
+  --shine-radius: 20px;
+}
+
+.points-icon {
+  color: var(--gold);
+  display: flex;
+}
+
+.points-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.points-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
