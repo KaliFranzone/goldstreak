@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useLanguage } from '../contexts/LanguageContext'
 import Calendar from './Calendar'
+import HeatMap from './HeatMap'
 import Stats from './Stats'
 import './StatsView.css'
 
@@ -18,6 +19,12 @@ export default function StatsView() {
           {t('calendar')}
         </button>
         <button
+          className={`stats-tab ${tab === 'heatmap' ? 'active' : ''}`}
+          onClick={() => setTab('heatmap')}
+        >
+          {t('heatMap')}
+        </button>
+        <button
           className={`stats-tab ${tab === 'stats' ? 'active' : ''}`}
           onClick={() => setTab('stats')}
         >
@@ -26,6 +33,7 @@ export default function StatsView() {
       </div>
 
       {tab === 'calendar' && <Calendar />}
+      {tab === 'heatmap' && <HeatMap />}
       {tab === 'stats' && <Stats />}
     </div>
   )

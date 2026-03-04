@@ -75,8 +75,16 @@ export default {
   pointsThisWeek: "Points this week",
   pointsThisMonth: "Points this month",
   topHabits: "Top habits",
-  completionRate: "Completion rate",
+  completionRate: "Completion",
   days: "days",
+  allHabits: "All",
+  totalCompletions: "Completed",
+
+  // Heat Map
+  heatMap: "Activity",
+  lessActive: "Less",
+  moreActive: "More",
+  habitsCompleted: "{n}/{total} habits",
 
   // Theme
   theme: "Theme",
