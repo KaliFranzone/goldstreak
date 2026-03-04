@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Check, Flame } from '@phosphor-icons/react'
 import { useLanguage } from '../contexts/LanguageContext'
+import { CATEGORY_MAP } from '../utils/categories'
 import './HabitCard.css'
 
 const DIFFICULTY_DOTS = { easy: '•', medium: '••', hard: '•••' }
@@ -26,6 +27,10 @@ export default function HabitCard({ habit, isCompleted, streakCount, onToggle })
             <span className="habit-card-name">{habit.name}</span>
           </div>
           <div className="habit-card-meta">
+            <span
+              className="habit-card-cat-dot"
+              style={{ background: CATEGORY_MAP[habit.category]?.color }}
+            />
             <span className="habit-card-diff">{DIFFICULTY_DOTS[habit.difficulty]}</span>
             {streakCount > 0 && (
               <span className={`habit-card-streak ${streakCount >= 7 ? 'shine-border streak-glow' : ''}`}>

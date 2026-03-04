@@ -78,6 +78,15 @@ export default {
   completionRate: "Tasa de completitud",
   days: "dias",
 
+  // Theme
+  theme: "Tema",
+  themeDark: "Oscuro",
+  themeLight: "Claro",
+  themeAuto: "Auto",
+
+  // Categories filter
+  allCategories: "Todos",
+
   // Settings
   language: "Idioma",
   exportData: "Exportar datos",

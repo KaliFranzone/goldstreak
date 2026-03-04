@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react'
 import { Target, Trophy } from '@phosphor-icons/react'
 import { useLanguage } from './contexts/LanguageContext'
 import { useApp } from './contexts/AppContext'
+import { CATEGORIES, CATEGORY_MAP } from './utils/categories'
 import BottomNav from './components/BottomNav'
 import PointsDisplay from './components/PointsDisplay'
 import HabitCard from './components/HabitCard'
@@ -18,13 +19,16 @@ function HomeView({ onToast }) {
   const { t, lang } = useLanguage()
   const { habits, toggleCompletion, isCompletedToday, getHabitStreak, addHabit } = useApp()
   const [showForm, setShowForm] = useState(false)
+  const [catFilter, setCatFilter] = useState(null)
 
   const activeHabits = habits.filter(h => !h.archived)
-  const uncompleted = activeHabits.filter(h => !isCompletedToday(h.id))
-  const completed = activeHabits.filter(h => isCompletedToday(h.id))
+  const filteredHabits = catFilter ? activeHabits.filter(h => h.category === catFilter) : activeHabits
+  const uncompleted = filteredHabits.filter(h => !isCompletedToday(h.id))
+  const completed = filteredHabits.filter(h => isCompletedToday(h.id))
   const sorted = [...uncompleted, ...completed]
 
-  const allDone = activeHabits.length > 0 && uncompleted.length === 0
+  const allDone = activeHabits.length > 0 && activeHabits.every(h => isCompletedToday(h.id))
+  const usedCategories = [...new Set(activeHabits.map(h => h.category))]
 
   const handleToggle = useCallback((habitId) => {
     const result = toggleCompletion(habitId)
@@ -56,6 +60,26 @@ function HomeView({ onToast }) {
           {allDone && (
             <div className="all-done-banner shine-border">
               <Trophy size={20} weight="fill" /> {t('completedAll')}
+            </div>
+          )}
+          {usedCategories.length > 1 && (
+            <div className="category-filter-bar">
+              <button
+                className={`cat-filter-chip ${catFilter === null ? 'active' : ''}`}
+                onClick={() => setCatFilter(null)}
+              >
+                {t('allCategories')}
+              </button>
+              {CATEGORIES.filter(c => usedCategories.includes(c.id)).map(cat => (
+                <button
+                  key={cat.id}
+                  className={`cat-filter-chip ${catFilter === cat.id ? 'active' : ''}`}
+                  onClick={() => setCatFilter(catFilter === cat.id ? null : cat.id)}
+                  style={{ '--cat-color': cat.color }}
+                >
+                  {cat.emoji} {t(cat.labelKey)}
+                </button>
+              ))}
             </div>
           )}
           <div className="habit-card-list">

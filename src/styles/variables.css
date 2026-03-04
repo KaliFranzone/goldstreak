@@ -28,4 +28,24 @@
   /* Transitions */
   --transition-fast: 150ms ease;
   --transition-normal: 250ms ease;
+
+  /* Header bg */
+  --header-bg: rgba(10, 10, 10, 0.85);
+  --modal-overlay: rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="light"] {
+  --bg: #F5F3EF;
+  --surface: #FFFFFF;
+  --surface-elevated: #F0EDE7;
+  --gold: #B8960C;
+  --gold-light: #D4AF37;
+  --gold-dark: #8B7209;
+  --white: #1A1A1A;
+  --text-secondary: #6B6B6B;
+  --success: #388E3C;
+  --danger: #C62828;
+  --border: #DDD9D0;
+  --header-bg: rgba(245, 243, 239, 0.88);
+  --modal-overlay: rgba(0, 0, 0, 0.35);
 }

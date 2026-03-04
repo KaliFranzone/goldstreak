@@ -1,11 +1,13 @@
 import { useRef } from 'react'
-import { DownloadSimple, UploadSimple, Trash } from '@phosphor-icons/react'
+import { DownloadSimple, UploadSimple, Trash, Moon, Sun, CircleHalf } from '@phosphor-icons/react'
 import { useLanguage } from '../contexts/LanguageContext'
+import { useTheme } from '../contexts/ThemeContext'
 import { useApp } from '../contexts/AppContext'
 import './Settings.css'
 
 export default function Settings({ onToast }) {
   const { t, lang, setLang } = useLanguage()
+  const { theme, setTheme } = useTheme()
   const { exportData, importData, clearAllData } = useApp()
   const fileRef = useRef()
 
@@ -47,6 +49,33 @@ export default function Settings({ onToast }) {
       <h2 className="view-title">{t('settings')}</h2>
 
       <div className="settings-list">
+        <div className="setting-item card">
+          <span className="setting-label">{t('theme')}</span>
+          <div className="lang-toggle">
+            <button
+              className={`lang-btn ${theme === 'dark' ? 'active' : ''}`}
+              onClick={() => setTheme('dark')}
+              title={t('themeDark')}
+            >
+              <Moon size={16} weight="bold" />
+            </button>
+            <button
+              className={`lang-btn ${theme === 'light' ? 'active' : ''}`}
+              onClick={() => setTheme('light')}
+              title={t('themeLight')}
+            >
+              <Sun size={16} weight="bold" />
+            </button>
+            <button
+              className={`lang-btn ${theme === 'auto' ? 'active' : ''}`}
+              onClick={() => setTheme('auto')}
+              title={t('themeAuto')}
+            >
+              <CircleHalf size={16} weight="bold" />
+            </button>
+          </div>
+        </div>
+
         <div className="setting-item card">
           <span className="setting-label">{t('language')}</span>
           <div className="lang-toggle">

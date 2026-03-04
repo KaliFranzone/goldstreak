@@ -1,16 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useLanguage } from '../contexts/LanguageContext'
+import { CATEGORIES } from '../utils/categories'
 import './HabitForm.css'
-
-const CATEGORIES = [
-  { id: 'fitness', icon: '💪', labelKey: 'catFitness' },
-  { id: 'health', icon: '❤️', labelKey: 'catHealth' },
-  { id: 'study', icon: '📚', labelKey: 'catStudy' },
-  { id: 'work', icon: '💼', labelKey: 'catWork' },
-  { id: 'lifestyle', icon: '🌟', labelKey: 'catLifestyle' },
-  { id: 'mindfulness', icon: '🧘', labelKey: 'catMindfulness' },
-  { id: 'custom', icon: '➕', labelKey: 'catCustom' },
-]
 
 const DIFFICULTIES = [
   { id: 'easy', pts: 10, labelKey: 'easy' },
@@ -82,7 +73,7 @@ export default function HabitForm({ habit, onSave, onClose }) {
                 onClick={() => setCategory(cat.id)}
                 title={t(cat.labelKey)}
               >
-                <span>{cat.icon}</span>
+                <span>{cat.emoji}</span>
               </button>
             ))}
           </div>
@@ -144,4 +135,3 @@ export default function HabitForm({ habit, onSave, onClose }) {
   )
 }
 
-export { CATEGORIES }

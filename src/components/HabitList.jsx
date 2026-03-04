@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useLanguage } from '../contexts/LanguageContext'
 import { useApp } from '../contexts/AppContext'
 import { ClipboardText, DotsThree, CaretUp, CaretDown } from '@phosphor-icons/react'
-import HabitForm, { CATEGORIES } from './HabitForm'
+import HabitForm from './HabitForm'
+import { CATEGORIES } from '../utils/categories'
 import './HabitList.css'
 
 const DIFFICULTY_DOTS = { easy: '•', medium: '••', hard: '•••' }
@@ -78,7 +79,7 @@ export default function HabitList() {
           {grouped.map(group => (
             <div key={group.id} className="habit-group">
               <div className="group-header">
-                <span>{group.icon}</span>
+                <span>{group.emoji}</span>
                 <span>{t(group.labelKey)}</span>
               </div>
               {group.habits.map(habit => (
